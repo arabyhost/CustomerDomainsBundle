@@ -1,0 +1,13 @@
+{# One date with the days left, or the reason there is none. The words say what the color says. #}
+{% macro date(expires, note, level, domain = null) %}
+    {% if domain %}<div class="text-body-secondary"><bdi>{{ domain }}</bdi></div>{% endif %}
+    {% if expires is null %}
+        <span class="text-body-secondary">{{ ('customer_domains.note.' ~ note)|trans }}</span>
+    {% else %}
+        {% set left = customer_domains_days_left(expires) %}
+        <span class="text-nowrap">{{ ('@' ~ expires)|date('Y-m-d', 'UTC')|date_short }}</span>
+        <span class="badge {{ {'over': 'bg-red text-red-fg', 'close': 'bg-orange text-orange-fg', 'far': 'bg-green-lt'}[level] }}">
+            {{- (left < 0 ? 'customer_domains.days_since' : 'customer_domains.days_left')|trans({'%days%': left|abs}) -}}
+        </span>
+    {% endif %}
+{% endmacro %}

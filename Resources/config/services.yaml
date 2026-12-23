@@ -1,0 +1,13 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    KimaiPlugin\CustomerDomainsBundle\:
+        resource: '../../*'
+        exclude: '../../{Resources,DependencyInjection,tests,CustomerDomainsBundle.php,Domain/Address.php,Domain/Days.php}'
+
+    KimaiPlugin\CustomerDomainsBundle\Controller\:
+        resource: '../../Controller'
+        tags: ['controller.service_arguments']

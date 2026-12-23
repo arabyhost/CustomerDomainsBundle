@@ -1,0 +1,12 @@
+# Run from Kimai's folder, with the plugin in var/plugins, as the tests do.
+includes:
+    - %rootDir%/../phpstan-symfony/extension.neon
+    - %rootDir%/../phpstan-symfony/rules.neon
+    - %rootDir%/../phpstan-doctrine/extension.neon
+    - %rootDir%/../phpstan-doctrine/rules.neon
+    - %rootDir%/../phpstan-deprecation-rules/rules.neon
+    - %rootDir%/../phpstan-strict-rules/rules.neon
+
+parameters:
+    level: 9
+    treatPhpDocTypesAsCertain: false

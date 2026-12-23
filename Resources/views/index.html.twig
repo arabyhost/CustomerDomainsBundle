@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block main %}
+    {% if not emails and is_granted('system_configuration') %}
+        <div class="alert alert-info" role="alert">
+            {{ 'customer_domains.no_email'|trans }}
+            <a href="{{ path('system_configuration') }}#conf_customer_domains" class="alert-link">{{ 'customer_domains.to_settings'|trans }}</a>
+        </div>
+    {% endif %}
+    {% embed '@theme/embeds/card.html.twig' with {'known': known, 'fullsize': true} %}
+        {% import "macros/widgets.html.twig" as widgets %}
+        {% import "@CustomerDomains/date.html.twig" as dates %}
+        {% block box_attributes %}id="customer_domains"{% endblock %}
+        {% block box_title %}{{ 'customer_domains.title'|trans }}{% endblock %}
+        {% block box_tools %}
+            {% if known is not empty %}
+                <form method="post" action="{{ path('customer_domains_check') }}" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('customer_domains_check') }}">
+                    <button type="submit" class="btn btn-primary">{{ 'customer_domains.check'|trans }}</button>
+                </form>
+            {% endif %}
+        {% endblock %}
+        {% block box_body_class %}{% if known is not empty %}p-0{% endif %}{% endblock %}
+        {% block box_body %}
+            {% if known is empty %}
+                <div class="comment">{{ 'customer_domains.empty'|trans }}</div>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-hover dataTable">
+                        <thead>
+                            <tr>
+                                <th>{{ 'customer'|trans }}</th>
+                                <th>{{ 'customer_domains.address'|trans }}</th>
+                                <th>{{ 'customer_domains.domain'|trans }}</th>
+                                <th>{{ 'customer_domains.certificate'|trans }}</th>
+                                <th class="d-none d-md-table-cell w-min">{{ 'customer_domains.read'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for item in known %}
+                            <tr>
+                                <td><a href="{{ path('customer_details', {'id': item.customer.id}) }}">{{ widgets.label_customer(item.customer) }}</a></td>
+                                <td><a href="https://{{ item.address }}/" target="_blank" rel="noopener noreferrer"><bdi>{{ item.address }}</bdi></a></td>
+                                <td>{{ dates.date(item.domainExpires, item.domainNote, item.domainLevel, item.domain == item.address ? null : item.domain) }}</td>
+                                <td>{{ dates.date(item.certificateExpires, item.certificateNote, item.certificateLevel) }}</td>
+                                <td class="d-none d-md-table-cell w-min text-nowrap">{{ item.checked is null ? '–' : ('@' ~ item.checked)|date_time }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+{% endblock %}

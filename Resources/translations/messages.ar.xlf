@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="ar" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="customer_domains.title" resname="customer_domains.title">
+        <source>customer_domains.title</source>
+        <target>نطاقات العملاء</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.address" resname="customer_domains.address">
+        <source>customer_domains.address</source>
+        <target>العنوان</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain" resname="customer_domains.domain">
+        <source>customer_domains.domain</source>
+        <target>انتهاء النطاق</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate" resname="customer_domains.certificate">
+        <source>customer_domains.certificate</source>
+        <target>انتهاء الشهادة</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.read" resname="customer_domains.read">
+        <source>customer_domains.read</source>
+        <target>آخر قراءة</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.check" resname="customer_domains.check">
+        <source>customer_domains.check</source>
+        <target>اقرأ التواريخ الآن</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.checked" resname="customer_domains.checked">
+        <source>customer_domains.checked</source>
+        <target>التواريخ محدّثة.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.checked_part" resname="customer_domains.checked_part">
+        <source>customer_domains.checked_part</source>
+        <target>عناوين لم تُقرأ بعد: %number%. اضغط الزر مرة أخرى للمتابعة.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.days_left" resname="customer_domains.days_left">
+        <source>customer_domains.days_left</source>
+        <target>أيام متبقية: %days%</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.days_since" resname="customer_domains.days_since">
+        <source>customer_domains.days_since</source>
+        <target>أيام مضت: %days%</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.waiting" resname="customer_domains.note.waiting">
+        <source>customer_domains.note.waiting</source>
+        <target>لم يُقرأ بعد</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unpublished" resname="customer_domains.note.unpublished">
+        <source>customer_domains.note.unpublished</source>
+        <target>السجل لا ينشر هذا التاريخ</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unknown" resname="customer_domains.note.unknown">
+        <source>customer_domains.note.unknown</source>
+        <target>لا يوجد نطاق بهذا الاسم</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unreachable" resname="customer_domains.note.unreachable">
+        <source>customer_domains.note.unreachable</source>
+        <target>لم يرد السجل</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.none" resname="customer_domains.note.none">
+        <source>customer_domains.note.none</source>
+        <target>تعذّرت قراءة أي شهادة</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.empty" resname="customer_domains.empty">
+        <source>customer_domains.empty</source>
+        <target>لا يوجد عميل له نطاق بعد. اكتب الموقع الإلكتروني في بيانات العميل، أو نطاقات أخرى في الحقل المخصص لها.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.empty_customer" resname="customer_domains.empty_customer">
+        <source>customer_domains.empty_customer</source>
+        <target>ليس لهذا العميل موقع إلكتروني ولا نطاق آخر.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.field" resname="customer_domains.field">
+        <source>customer_domains.field</source>
+        <target>نطاقات أخرى</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.field_help" resname="customer_domains.field_help">
+        <source>customer_domains.field_help</source>
+        <target>تتم متابعة الموقع الإلكتروني تلقائيًا. اكتب هنا النطاقات الأخرى وبينها فواصل.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.email" resname="customer_domains.email">
+        <source>customer_domains.email</source>
+        <target>البريد الإلكتروني</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.email_help" resname="customer_domains.email_help">
+        <source>customer_domains.email_help</source>
+        <target>العنوان الذي نكتب إليه قبل الموعد. افصل بين العناوين بفواصل، واتركه فارغًا لعدم الإرسال.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain_days" resname="customer_domains.domain_days">
+        <source>customer_domains.domain_days</source>
+        <target>عدد الأيام قبل انتهاء النطاق</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain_days_help" resname="customer_domains.domain_days_help">
+        <source>customer_domains.domain_days_help</source>
+        <target>رسالة واحدة في كل يوم من هذه الأيام، مثل 30, 14, 7, 1.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate_days" resname="customer_domains.certificate_days">
+        <source>customer_domains.certificate_days</source>
+        <target>عدد الأيام قبل انتهاء الشهادة</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate_days_help" resname="customer_domains.certificate_days_help">
+        <source>customer_domains.certificate_days_help</source>
+        <target>معظم الشهادات تتجدد وحدها قبل نحو شهر، لذلك اجعل الأرقام صغيرة.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.no_email" resname="customer_domains.no_email">
+        <source>customer_domains.no_email</source>
+        <target>لن يصل تنبيه لأحد قبل المواعيد، لأنه لا يوجد بريد إلكتروني مسجّل.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.to_settings" resname="customer_domains.to_settings">
+        <source>customer_domains.to_settings</source>
+        <target>افتح الإعدادات</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.intro" resname="customer_domains.mail.intro">
+        <source>customer_domains.mail.intro</source>
+        <target>هذه مواعيد قريبة تخص عملاءك:</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.advice" resname="customer_domains.mail.advice">
+        <source>customer_domains.mail.advice</source>
+        <target>يُجدَّد النطاق لدى الشركة التي اشتُري منها، وتجدِّد الشهادةَ شركةُ الاستضافة أو البرنامج الذي أصدرها.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.domain" resname="customer_domains.mail.domain">
+        <source>customer_domains.mail.domain</source>
+        <target>النطاق %name% ينتهي في %date% (أيام متبقية: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.domain_over" resname="customer_domains.mail.domain_over">
+        <source>customer_domains.mail.domain_over</source>
+        <target>النطاق %name% انتهى في %date% (أيام مضت: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.certificate" resname="customer_domains.mail.certificate">
+        <source>customer_domains.mail.certificate</source>
+        <target>شهادة SSL لموقع %name% تنتهي في %date% (أيام متبقية: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.certificate_over" resname="customer_domains.mail.certificate_over">
+        <source>customer_domains.mail.certificate_over</source>
+        <target>شهادة SSL لموقع %name% انتهت في %date% (أيام مضت: %days%)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

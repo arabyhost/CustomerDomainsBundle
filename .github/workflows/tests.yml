@@ -1,0 +1,75 @@
+name: Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  kimai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      database:
+        image: mariadb:10.11
+        env: { MARIADB_ROOT_PASSWORD: kimai, MARIADB_DATABASE: kimai }
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kimai: 2.40.0, php: '8.2' }
+          - { kimai: 2.60.0, php: '8.3' }
+          - { kimai: 2.77.0, php: '8.4' }
+          - { kimai: main, php: '8.5' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: plugin }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none, tools: composer, extensions: 'mbstring, gd, intl, mysql, xml, xsl, zip, openssl, curl' }
+      - name: Install Kimai with the plugin
+        run: |
+          find plugin -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          command -v nginx > /dev/null || sudo apt-get install -y -q nginx-light > /dev/null
+          ls /usr/sbin/php-fpm${{ matrix.php }} || sudo apt-get install -y -q php${{ matrix.php }}-fpm > /dev/null
+          bash plugin/tests/install.sh ${{ matrix.kimai }} "$PWD/plugin" CustomerDomainsBundle
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+      - name: Every behaviour, with a stand-in for the registry
+        env: { CUSTOMER_DOMAINS_REGISTRIES: 'http://127.0.0.1:8099/dns.json' }
+        run: |
+          python3 plugin/tests/fake.py &
+          bash plugin/tests/serve.sh site ${{ matrix.php }} 8001
+          python3 plugin/tests/test.py http://127.0.0.1:8001 site || { tail -30 php.log; tail -c 6000 site/var/log/prod*.log; exit 1; }
+      - name: The real registries
+        run: |
+          pkill php-fpm; pkill nginx; sleep 2; mkdir pictures; rm site/var/data/customer-domains.json
+          mysql -h 127.0.0.1 -u root -pkimai kimai -e "DELETE FROM kimai2_customers"
+          bash plugin/tests/serve.sh site ${{ matrix.php }} 8002
+          python3 plugin/tests/real.py http://127.0.0.1:8002 site pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pictures-${{ matrix.kimai }}', path: pictures }
+
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: plugin }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', coverage: none, tools: composer, extensions: 'mbstring, gd, intl, mysql, xml, xsl, zip' }
+      - name: Kimai's own rules for code
+        run: |
+          curl -sSL --retry 3 --max-time 90 https://github.com/kimai/kimai/archive/main.tar.gz | tar -xz
+          cd kimai-main
+          composer install --no-interaction --no-progress --quiet --no-scripts
+          mkdir -p var/plugins/CustomerDomainsBundle
+          git -C ../plugin archive HEAD | tar -x -C var/plugins/CustomerDomainsBundle
+          cp ../plugin/phpstan.neon plugin.neon
+          sed -i 's/^This file is part of .*/This file is part of the "Customer Domains" plugin for Kimai./' .php-cs-fixer.dist.php
+          vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none --config=.php-cs-fixer.dist.php --path-mode=override var/plugins/CustomerDomainsBundle
+          php -r '$l = require "vendor/autoload.php"; $l->addPsr4("KimaiPlugin\\CustomerDomainsBundle\\", __DIR__ . "/var/plugins/CustomerDomainsBundle");'
+          composer config --no-plugins 'autoload.psr-4.KimaiPlugin\CustomerDomainsBundle\' var/plugins/CustomerDomainsBundle/ 2> /dev/null || true
+          composer dump-autoload --quiet --no-scripts
+          vendor/bin/phpstan analyse --no-progress --memory-limit=2G --configuration=plugin.neon var/plugins/CustomerDomainsBundle

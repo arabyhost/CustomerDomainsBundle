@@ -1,0 +1,29 @@
+{
+    "name": "arabyhost/kimai-customer-domains",
+    "description": "Shows when the domains and SSL certificates of your customers expire, and writes an email before they do.",
+    "homepage": "https://arabyhost.com/en/",
+    "type": "kimai-plugin",
+    "version": "1.0.0",
+    "keywords": ["kimai", "kimai-plugin", "domain", "ssl", "expiry", "rdap"],
+    "license": "MIT",
+    "authors": [{"name": "ArabyHost", "email": "support@arabyhost.com", "homepage": "https://arabyhost.com/en/"}],
+    "support": {
+        "email": "support@arabyhost.com",
+        "issues": "https://github.com/arabyhost/CustomerDomainsBundle/issues",
+        "source": "https://github.com/arabyhost/CustomerDomainsBundle"
+    },
+    "require": {
+        "ext-openssl": "*"
+    },
+    "extra": {
+        "kimai": {
+            "require": 24000,
+            "name": "Customer Domains"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "KimaiPlugin\\CustomerDomainsBundle\\": ""
+        }
+    }
+}

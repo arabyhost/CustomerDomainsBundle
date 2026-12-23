@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="customer_domains.title" resname="customer_domains.title">
+        <source>customer_domains.title</source>
+        <target>Customer domains</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.address" resname="customer_domains.address">
+        <source>customer_domains.address</source>
+        <target>Address</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain" resname="customer_domains.domain">
+        <source>customer_domains.domain</source>
+        <target>Domain expires</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate" resname="customer_domains.certificate">
+        <source>customer_domains.certificate</source>
+        <target>Certificate expires</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.read" resname="customer_domains.read">
+        <source>customer_domains.read</source>
+        <target>Last read</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.check" resname="customer_domains.check">
+        <source>customer_domains.check</source>
+        <target>Read the dates now</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.checked" resname="customer_domains.checked">
+        <source>customer_domains.checked</source>
+        <target>The dates are up to date.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.checked_part" resname="customer_domains.checked_part">
+        <source>customer_domains.checked_part</source>
+        <target>Addresses still to read: %number%. Press the button again to go on.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.days_left" resname="customer_domains.days_left">
+        <source>customer_domains.days_left</source>
+        <target>days left: %days%</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.days_since" resname="customer_domains.days_since">
+        <source>customer_domains.days_since</source>
+        <target>days since: %days%</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.waiting" resname="customer_domains.note.waiting">
+        <source>customer_domains.note.waiting</source>
+        <target>not read yet</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unpublished" resname="customer_domains.note.unpublished">
+        <source>customer_domains.note.unpublished</source>
+        <target>the registry does not publish the date</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unknown" resname="customer_domains.note.unknown">
+        <source>customer_domains.note.unknown</source>
+        <target>no such domain</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unreachable" resname="customer_domains.note.unreachable">
+        <source>customer_domains.note.unreachable</source>
+        <target>the registry did not answer</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.none" resname="customer_domains.note.none">
+        <source>customer_domains.note.none</source>
+        <target>no certificate could be read</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.empty" resname="customer_domains.empty">
+        <source>customer_domains.empty</source>
+        <target>No customer has a domain yet. Write a homepage in a customer's details, or more domains in the field below it.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.empty_customer" resname="customer_domains.empty_customer">
+        <source>customer_domains.empty_customer</source>
+        <target>This customer has no homepage and no other domain.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.field" resname="customer_domains.field">
+        <source>customer_domains.field</source>
+        <target>More domains</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.field_help" resname="customer_domains.field_help">
+        <source>customer_domains.field_help</source>
+        <target>The homepage is watched by itself. Write other domains here, separated by commas.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.email" resname="customer_domains.email">
+        <source>customer_domains.email</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.email_help" resname="customer_domains.email_help">
+        <source>customer_domains.email_help</source>
+        <target>Where to write before a date. Several addresses are separated by commas. Leave it empty for no emails.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain_days" resname="customer_domains.domain_days">
+        <source>customer_domains.domain_days</source>
+        <target>Days before a domain expires</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain_days_help" resname="customer_domains.domain_days_help">
+        <source>customer_domains.domain_days_help</source>
+        <target>One email on each of these days, for example 30, 14, 7, 1.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate_days" resname="customer_domains.certificate_days">
+        <source>customer_domains.certificate_days</source>
+        <target>Days before a certificate expires</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate_days_help" resname="customer_domains.certificate_days_help">
+        <source>customer_domains.certificate_days_help</source>
+        <target>Most certificates renew by themselves about a month before, so keep these numbers small.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.no_email" resname="customer_domains.no_email">
+        <source>customer_domains.no_email</source>
+        <target>No one is told before a date, because no email address is set.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.to_settings" resname="customer_domains.to_settings">
+        <source>customer_domains.to_settings</source>
+        <target>Open the settings</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.intro" resname="customer_domains.mail.intro">
+        <source>customer_domains.mail.intro</source>
+        <target>These dates of your customers are close:</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.advice" resname="customer_domains.mail.advice">
+        <source>customer_domains.mail.advice</source>
+        <target>Renew a domain at the company it was bought from. A certificate is renewed by the web host, or by the program that issued it.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.domain" resname="customer_domains.mail.domain">
+        <source>customer_domains.mail.domain</source>
+        <target>The domain %name% expires on %date% (days left: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.domain_over" resname="customer_domains.mail.domain_over">
+        <source>customer_domains.mail.domain_over</source>
+        <target>The domain %name% expired on %date% (days since: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.certificate" resname="customer_domains.mail.certificate">
+        <source>customer_domains.mail.certificate</source>
+        <target>The SSL certificate of %name% expires on %date% (days left: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.certificate_over" resname="customer_domains.mail.certificate_over">
+        <source>customer_domains.mail.certificate_over</source>
+        <target>The SSL certificate of %name% expired on %date% (days since: %days%)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

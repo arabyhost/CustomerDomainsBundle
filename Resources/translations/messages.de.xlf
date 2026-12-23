@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="customer_domains.title" resname="customer_domains.title">
+        <source>customer_domains.title</source>
+        <target>Kunden-Domains</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.address" resname="customer_domains.address">
+        <source>customer_domains.address</source>
+        <target>Adresse</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain" resname="customer_domains.domain">
+        <source>customer_domains.domain</source>
+        <target>Domain läuft ab</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate" resname="customer_domains.certificate">
+        <source>customer_domains.certificate</source>
+        <target>Zertifikat läuft ab</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.read" resname="customer_domains.read">
+        <source>customer_domains.read</source>
+        <target>Zuletzt abgefragt</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.check" resname="customer_domains.check">
+        <source>customer_domains.check</source>
+        <target>Daten jetzt abfragen</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.checked" resname="customer_domains.checked">
+        <source>customer_domains.checked</source>
+        <target>Die Daten sind aktuell.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.checked_part" resname="customer_domains.checked_part">
+        <source>customer_domains.checked_part</source>
+        <target>Noch abzufragende Adressen: %number%. Zum Fortfahren die Schaltfläche erneut drücken.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.days_left" resname="customer_domains.days_left">
+        <source>customer_domains.days_left</source>
+        <target>Tage übrig: %days%</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.days_since" resname="customer_domains.days_since">
+        <source>customer_domains.days_since</source>
+        <target>Tage seitdem: %days%</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.waiting" resname="customer_domains.note.waiting">
+        <source>customer_domains.note.waiting</source>
+        <target>noch nicht abgefragt</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unpublished" resname="customer_domains.note.unpublished">
+        <source>customer_domains.note.unpublished</source>
+        <target>die Registry veröffentlicht das Datum nicht</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unknown" resname="customer_domains.note.unknown">
+        <source>customer_domains.note.unknown</source>
+        <target>Domain nicht gefunden</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.unreachable" resname="customer_domains.note.unreachable">
+        <source>customer_domains.note.unreachable</source>
+        <target>die Registry hat nicht geantwortet</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.note.none" resname="customer_domains.note.none">
+        <source>customer_domains.note.none</source>
+        <target>kein Zertifikat lesbar</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.empty" resname="customer_domains.empty">
+        <source>customer_domains.empty</source>
+        <target>Noch kein Kunde hat eine Domain. Tragen Sie beim Kunden eine Homepage ein oder weitere Domains in das eigene Feld.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.empty_customer" resname="customer_domains.empty_customer">
+        <source>customer_domains.empty_customer</source>
+        <target>Dieser Kunde hat weder eine Homepage noch eine weitere Domain.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.field" resname="customer_domains.field">
+        <source>customer_domains.field</source>
+        <target>Weitere Domains</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.field_help" resname="customer_domains.field_help">
+        <source>customer_domains.field_help</source>
+        <target>Die Homepage wird automatisch beobachtet. Weitere Domains hier durch Kommas getrennt eintragen.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.email" resname="customer_domains.email">
+        <source>customer_domains.email</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.email_help" resname="customer_domains.email_help">
+        <source>customer_domains.email_help</source>
+        <target>Wohin vor einem Ablaufdatum geschrieben wird. Mehrere Adressen durch Kommas trennen. Leer lassen, um keine E-Mails zu senden.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain_days" resname="customer_domains.domain_days">
+        <source>customer_domains.domain_days</source>
+        <target>Tage vor Ablauf einer Domain</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.domain_days_help" resname="customer_domains.domain_days_help">
+        <source>customer_domains.domain_days_help</source>
+        <target>Eine E-Mail an jedem dieser Tage, zum Beispiel 30, 14, 7, 1.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate_days" resname="customer_domains.certificate_days">
+        <source>customer_domains.certificate_days</source>
+        <target>Tage vor Ablauf eines Zertifikats</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.certificate_days_help" resname="customer_domains.certificate_days_help">
+        <source>customer_domains.certificate_days_help</source>
+        <target>Die meisten Zertifikate erneuern sich etwa einen Monat vorher von selbst, daher besser kleine Zahlen wählen.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.no_email" resname="customer_domains.no_email">
+        <source>customer_domains.no_email</source>
+        <target>Vor einem Ablaufdatum wird niemand benachrichtigt, weil keine E-Mail-Adresse eingetragen ist.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.to_settings" resname="customer_domains.to_settings">
+        <source>customer_domains.to_settings</source>
+        <target>Einstellungen öffnen</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.intro" resname="customer_domains.mail.intro">
+        <source>customer_domains.mail.intro</source>
+        <target>Diese Termine Ihrer Kunden stehen bevor:</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.advice" resname="customer_domains.mail.advice">
+        <source>customer_domains.mail.advice</source>
+        <target>Eine Domain wird bei dem Anbieter verlängert, bei dem sie gekauft wurde. Ein Zertifikat erneuert der Webhoster oder das Programm, das es ausgestellt hat.</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.domain" resname="customer_domains.mail.domain">
+        <source>customer_domains.mail.domain</source>
+        <target>Die Domain %name% läuft am %date% ab (Tage übrig: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.domain_over" resname="customer_domains.mail.domain_over">
+        <source>customer_domains.mail.domain_over</source>
+        <target>Die Domain %name% ist am %date% abgelaufen (Tage seitdem: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.certificate" resname="customer_domains.mail.certificate">
+        <source>customer_domains.mail.certificate</source>
+        <target>Das SSL-Zertifikat von %name% läuft am %date% ab (Tage übrig: %days%)</target>
+      </trans-unit>
+      <trans-unit id="customer_domains.mail.certificate_over" resname="customer_domains.mail.certificate_over">
+        <source>customer_domains.mail.certificate_over</source>
+        <target>Das SSL-Zertifikat von %name% ist am %date% abgelaufen (Tage seitdem: %days%)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
