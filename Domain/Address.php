@@ -35,7 +35,8 @@ final class Address
      */
     public static function all(string $text): array
     {
-        $found = array_filter(array_map([self::class, 'one'], preg_split('/[\s,;،]+/u', $text) ?: []));
+        preg_match_all('/[^\s,;،؛]+/u', $text, $written);
+        $found = array_filter(array_map(self::one(...), $written[0]), static fn (?string $address): bool => $address !== null);
 
         return \array_slice(array_values(array_unique($found)), 0, self::MOST);
     }

@@ -56,16 +56,28 @@ final class Registry
         $services = $this->get(\is_string($list) && $list !== '' ? $list : self::LIST)['body']['services'] ?? [];
 
         foreach (\is_array($services) ? $services : [] as $service) {
-            $addresses = array_values(array_filter((array) ($service[1] ?? []), 'is_string'));
+            [$endings, $addresses] = \is_array($service) ? [self::texts($service[0] ?? []), self::texts($service[1] ?? [])] : [[], []];
             $secure = array_values(array_filter($addresses, static fn (string $address): bool => str_starts_with($address, 'https://')));
             $address = $secure[0] ?? $addresses[0] ?? null;
 
-            foreach ($address === null ? [] : (array) ($service[0] ?? []) as $ending) {
-                $this->servers[strtolower((string) $ending)] = rtrim($address, '/') . '/';
+            if ($address === null) {
+                continue;
+            }
+
+            foreach ($endings as $ending) {
+                $this->servers[strtolower($ending)] = rtrim($address, '/') . '/';
             }
         }
 
         return $this->servers;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function texts(mixed $list): array
+    {
+        return \is_array($list) ? array_values(array_filter($list, static fn (mixed $one): bool => \is_string($one))) : [];
     }
 
     /**

@@ -34,9 +34,9 @@ final class Notice
      */
     public function recipients(): array
     {
-        $written = preg_split('/[\s,;]+/', (string) $this->configuration->find('customer_domains.email')) ?: [];
+        preg_match_all('/[^\s,;]+/', (string) $this->configuration->find('customer_domains.email'), $written);
 
-        return array_values(array_filter($written, static fn (string $email): bool => filter_var($email, FILTER_VALIDATE_EMAIL) !== false));
+        return array_values(array_filter($written[0], static fn (string $email): bool => filter_var($email, FILTER_VALIDATE_EMAIL) !== false));
     }
 
     /**

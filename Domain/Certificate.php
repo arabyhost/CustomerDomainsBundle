@@ -35,9 +35,9 @@ final class Certificate
             return null;
         }
 
-        $certificate = stream_context_get_params($connection)['options']['ssl']['peer_certificate'] ?? null;
+        $certificate = stream_context_get_options($connection)['ssl']['peer_certificate'] ?? null;
         fclose($connection);
-        $read = $certificate === null ? false : openssl_x509_parse($certificate);
+        $read = $certificate instanceof \OpenSSLCertificate ? openssl_x509_parse($certificate) : false;
 
         return $read === false || !isset($read['validTo_time_t']) ? null : (int) $read['validTo_time_t'];
     }

@@ -55,7 +55,13 @@ final class CustomerDomainsController extends AbstractController
 
         try {
             $left = $watch->read($addresses, self::PATIENCE, true);
-            $this->flashSuccess($translator->trans($left === 0 ? 'customer_domains.checked' : 'customer_domains.checked_part', ['%number%' => $left]));
+
+            // Kimai does not show a success. That not every date could be read in one go has to be seen.
+            if ($left === 0) {
+                $this->flashSuccess($translator->trans('customer_domains.checked'));
+            } else {
+                $this->addFlash('info', $translator->trans('customer_domains.checked_part', ['%number%' => $left]));
+            }
         } catch (\RuntimeException $ex) {
             $this->flashError($ex->getMessage());
         }

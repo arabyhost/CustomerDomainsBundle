@@ -21,7 +21,8 @@ final class Days
      */
     public static function read(string $text): array
     {
-        $days = array_map('intval', preg_split('/\D+/', $text) ?: []);
+        preg_match_all('/\d+/', $text, $written);
+        $days = array_map('intval', $written[0]);
 
         return array_values(array_unique(array_filter($days, static fn (int $day): bool => $day > 0 && $day <= 400)));
     }
