@@ -48,7 +48,9 @@ with browser() as playwright:
 
     admin.page.click('#customer_domains button[type=submit]')
     admin.page.wait_for_load_state()
-    ok('the button reads them, and says so', 'The dates are up to date' in admin.page.content(), admin.text())
+    said = admin.page.get_by_text('The dates are up to date')
+    said.wait_for(timeout=5000)
+    ok('the button reads them, and says so', said.is_visible(), admin.text())
     KEPT, = glob.glob(f'{site}/var/data/customer-domains.json')
     page = rows(admin)
     print('\n'.join(page))

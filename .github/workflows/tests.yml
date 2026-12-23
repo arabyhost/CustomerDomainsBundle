@@ -68,7 +68,8 @@ jobs:
           git -C ../plugin archive HEAD | tar -x -C var/plugins/CustomerDomainsBundle
           cp ../plugin/phpstan.neon plugin.neon
           sed -i 's/^This file is part of .*/This file is part of the "Customer Domains" plugin for Kimai./' .php-cs-fixer.dist.php
-          vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none --config=.php-cs-fixer.dist.php --path-mode=override var/plugins/CustomerDomainsBundle
+          vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none --config=.php-cs-fixer.dist.php --path-mode=override var/plugins/CustomerDomainsBundle || badly_written=1
           composer config --no-plugins 'autoload.psr-4.KimaiPlugin\CustomerDomainsBundle\' var/plugins/CustomerDomainsBundle/ 2> /dev/null || true
           composer dump-autoload --quiet --no-scripts
           vendor/bin/phpstan analyse --no-progress --memory-limit=2G --configuration=plugin.neon var/plugins/CustomerDomainsBundle
+          [ -z "${badly_written:-}" ]

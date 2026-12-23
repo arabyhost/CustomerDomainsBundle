@@ -27,15 +27,16 @@ final class SettingsSubscriber implements EventSubscriberInterface
     {
         $email = '[^\s,;@]+@[^\s,;@]+\.[^\s,;@]+';
 
-        $event->addConfiguration((new SystemConfiguration('customer_domains'))
+        $section = (new SystemConfiguration('customer_domains'))
             ->setTranslation('customer_domains.title')
             ->setTranslationDomain('messages')
             ->setConfiguration([
                 self::text('email', new Regex('/^\s*(' . $email . '([\s,;]+' . $email . ')*)?\s*$/')),
                 self::text('domain_days', new Regex('/^[\d\s,;]*$/')),
                 self::text('certificate_days', new Regex('/^[\d\s,;]*$/')),
-            ])
-        );
+            ]);
+
+        $event->addConfiguration($section);
     }
 
     private static function text(string $name, Regex $rule): Configuration
