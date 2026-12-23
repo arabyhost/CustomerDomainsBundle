@@ -61,15 +61,14 @@ jobs:
         with: { php-version: '8.4', coverage: none, tools: composer, extensions: 'mbstring, gd, intl, mysql, xml, xsl, zip' }
       - name: Kimai's own rules for code
         run: |
-          curl -sSL --retry 3 --max-time 90 https://github.com/kimai/kimai/archive/main.tar.gz | tar -xz
-          cd kimai-main
+          git clone -q --depth 1 https://github.com/kimai/kimai kimai
+          cd kimai
           composer install --no-interaction --no-progress --quiet --no-scripts
           mkdir -p var/plugins/CustomerDomainsBundle
           git -C ../plugin archive HEAD | tar -x -C var/plugins/CustomerDomainsBundle
           cp ../plugin/phpstan.neon plugin.neon
           sed -i 's/^This file is part of .*/This file is part of the "Customer Domains" plugin for Kimai./' .php-cs-fixer.dist.php
           vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none --config=.php-cs-fixer.dist.php --path-mode=override var/plugins/CustomerDomainsBundle
-          php -r '$l = require "vendor/autoload.php"; $l->addPsr4("KimaiPlugin\\CustomerDomainsBundle\\", __DIR__ . "/var/plugins/CustomerDomainsBundle");'
           composer config --no-plugins 'autoload.psr-4.KimaiPlugin\CustomerDomainsBundle\' var/plugins/CustomerDomainsBundle/ 2> /dev/null || true
           composer dump-autoload --quiet --no-scripts
           vendor/bin/phpstan analyse --no-progress --memory-limit=2G --configuration=plugin.neon var/plugins/CustomerDomainsBundle
