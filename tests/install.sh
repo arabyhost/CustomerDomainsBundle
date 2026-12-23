@@ -11,6 +11,12 @@ DATABASE_URL=mysql://root:kimai@127.0.0.1:3306/kimai?charset=utf8mb4&serverVersi
 MAILER_FROM=kimai@example.com
 MAILER_URL=smtp://127.0.0.1:1025
 END
+cat > site/config/packages/local.yaml <<END
+kimai:
+    permissions:
+        roles:
+            ROLE_TEAMLEAD: ['view_customer_domains']
+END
 cd site
 # The versions a release was made with, whatever was found in them since.
 composer config --no-plugins policy.advisories.block false 2> /dev/null || true
@@ -22,6 +28,7 @@ git -C "$2" archive HEAD | tar -x -C "var/plugins/$3"
 bin/console kimai:reload --env=prod --no-interaction --quiet
 bin/console kimai:user:create admin admin@example.com ROLE_SUPER_ADMIN Test-only-password-1 --quiet
 bin/console kimai:user:create lead lead@example.com ROLE_ADMIN Test-only-password-1 --quiet
+bin/console kimai:user:create teamlead teamlead@example.com ROLE_TEAMLEAD Test-only-password-1 --quiet
 bin/console kimai:user:create worker worker@example.com ROLE_USER Test-only-password-1 --quiet
 # The questions a new person is asked first are not what is tested.
 mysql -h 127.0.0.1 -u root -pkimai kimai -e "INSERT INTO kimai2_user_preferences (user_id, name, value) SELECT id, '__wizards__', 'intro,profile' FROM kimai2_users"

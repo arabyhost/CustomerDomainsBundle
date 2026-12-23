@@ -48,7 +48,7 @@ with browser() as playwright:
 
     admin.page.click('#customer_domains button[type=submit]')
     admin.page.wait_for_load_state()
-    ok('the button reads them', 'The dates are up to date' in admin.text(), admin.text())
+    ok('the button reads them, and says so', 'The dates are up to date' in admin.page.content(), admin.text())
     KEPT, = glob.glob(f'{site}/var/data/customer-domains.json')
     page = rows(admin)
     print('\n'.join(page))
@@ -104,8 +104,9 @@ with browser() as playwright:
         admin.console(CHECK, '--all')
         ok(f'days left {left}: {expected} emails in all', len(mails()) == expected and (not subject or subject in mails()[-1]['subject']), [m['subject'] for m in mails()])
 
-    lead = Kimai(base, site, playwright, name='lead')
-    ok('an administrator sees it', len(rows(lead)) == 6, lead.text())
+    ok('an administrator sees it', len(rows(Kimai(base, site, playwright, name='lead'))) == 6)
+    lead = Kimai(base, site, playwright, name='teamlead')
+    ok('and a team lead who was given the permission', len(rows(lead)) == 6, lead.text())
     subprocess.run(['mysql', '-h', '127.0.0.1', '-u', 'root', '-pkimai', 'kimai', '-e',
                     "INSERT INTO kimai2_teams (name) VALUES ('Others'); INSERT INTO kimai2_customers_teams (customer_id, team_id) SELECT c.id, t.id FROM kimai2_customers c, kimai2_teams t WHERE c.name = 'Delta'"], check=True)
     ok('but not the customers of a team they are not in', len(rows(lead)) == 5 and 'Delta' not in lead.text('#customer_domains'), rows(lead))

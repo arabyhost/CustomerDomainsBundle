@@ -250,7 +250,12 @@ final class Watch
      */
     private function isDue(?array $registered, int $now): bool
     {
-        return $registered === null || ($registered['expires'] ?? 0) < $now + self::SOON * 86400 || $registered['checked'] < $now - 7 * 86400;
+        if ($registered === null || $registered['checked'] < $now - 7 * 86400) {
+            return true;
+        }
+
+        // A registry that keeps its dates private will not have changed its mind by tomorrow.
+        return $registered['note'] !== 'unpublished' && ($registered['expires'] ?? 0) < $now + self::SOON * 86400;
     }
 
     /**
