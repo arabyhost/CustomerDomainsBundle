@@ -10,9 +10,9 @@ ok = Checks()
 with browser() as playwright:
     admin = Kimai(base, site, playwright, viewport={'width': 1280, 'height': 760}, device_scale_factor=1.5)
     for name, homepage, more in (('Kimai', 'https://www.kimai.org', ''), ('Symfony', 'https://symfony.com', 'twig.symfony.com, php.net'),
-                                 ('Wikimedia', 'https://www.wikipedia.org', 'wikimedia.org'), ('Nominet', 'https://www.nominet.uk', ''), ('DENIC', 'https://www.denic.de', '')):
+                                 ('Wikimedia', 'https://www.wikipedia.org', 'wikimedia.org'), ('Python', 'https://www.python.org', ''), ('DENIC', 'https://www.denic.de', '')):
         number = admin.customer(name, homepage=homepage, customer_domains=more)
-    admin.settings(**{'customer_domains.email': 'owner@example.com'})
+    admin.settings(**{'customer_domains.email': 'owner@example.com', 'customer_domains.domain_days': '30, 14, 7, 1', 'customer_domains.certificate_days': '7, 1'})
     print(admin.console('kimai:customer-domains:check', '--all'))
     admin.open('/customer-domains')
     page = admin.text('#customer_domains')
